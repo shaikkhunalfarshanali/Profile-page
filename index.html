@@ -43,6 +43,14 @@
       color: #0f172a;
       overflow-x: hidden;
     }
+    body, body * {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, textarea, [contenteditable="true"] {
+      -webkit-user-select: text;
+      user-select: text;
+    }
     .dark body {
       background-color: #05070B;
       color: #f1f5f9;
@@ -801,6 +809,11 @@
 
   <!-- Interactive JavaScript Engine -->
   <script>
+    document.addEventListener('copy', (event) => {
+      if (document.activeElement.matches('input, textarea, [contenteditable="true"]')) return;
+      event.preventDefault();
+    });
+
     // 1. Safe Image Fallback (SK Monogram)
     function handleImgFallback(img) {
       img.onerror = null;
