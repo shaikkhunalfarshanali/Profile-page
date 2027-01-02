@@ -202,6 +202,16 @@
       z-index: 3;
       box-shadow: 0 24px 60px rgba(0, 240, 255, 0.14);
     }
+    .client-card:hover {
+      opacity: 1;
+      transform: scale(1.08);
+      filter: none;
+      z-index: 5;
+      box-shadow: 0 28px 68px rgba(0, 240, 255, 0.22);
+    }
+    .client-card.active:hover {
+      transform: scale(1.2);
+    }
     .client-card {
       will-change: transform, opacity;
     }
@@ -1360,6 +1370,7 @@
 
     document.querySelectorAll('.tilt-card').forEach((card) => {
       card.addEventListener('mousemove', (e) => {
+        if (card.classList.contains('client-card')) return;
         const rect = card.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
